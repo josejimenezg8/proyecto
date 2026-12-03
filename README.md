@@ -70,7 +70,7 @@ proyecto/
 
 La forma más directa es en **Google Colab**:
 
-1. Abrir `entregas/E2/src/pipeline_e2_v6.ipynb` en Colab.
+1. Abrir `entregas/E2/src/pipeline_E2_Jose_Jimenez` en Colab.
 2. Ejecutar **Entorno de ejecución → Reiniciar y ejecutar todo**.
 
 La primera celda instala `duckdb==2.0.1` y `gdown`, descarga `datos_inf3862.zip` desde un enlace público de Google Drive, lo descomprime y construye el lakehouse desde cero.
