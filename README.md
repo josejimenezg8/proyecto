@@ -20,7 +20,7 @@ El repositorio está organizado por etapas según las entregas del curso:
 
 * **Entrega 1 (E1) — Diseño de datos (objetivo, fuentes, OLTP/OLAP y consultas):**
   * [Informe E1](entregas/E1/informe1.pdf)
-* **Entrega 2 (E2) — Ingesta, transformación y procesamiento:** *(30 de noviembre de 2026)*
+* **Entrega 2 (E2) — Ingesta, transformación y procesamiento:** *(3 de diciembre de 2026)*
   * [Informe E2](entregas/E2/informe2.pdf)
 * **Entrega 3 (E3) — Datos para ML y arquitectura final:** *(14 de diciembre de 2026)*
 * **[Registro de decisiones](decisiones.md):** Aquí se anotan las decisiones y cambios realizados a lo largo del proyecto.
@@ -29,7 +29,7 @@ El repositorio está organizado por etapas según las entregas del curso:
 | Entrega | Fecha | Contenido |
 | :--- | :--- | :--- |
 | **E1 · Diseño de datos** | 16-11-2026 | [Informe PDF](entregas/E1/informe1.pdf) |
-| **E2 · Ingesta y procesamiento** | 30-11-2026 | [Informe PDF](entregas/E2/informe2.pdf) · [Notebook](entregas/E2/src/pipeline_E2_Jose_Jimenez.ipynb) |
+| **E2 · Ingesta y procesamiento** | 3-12-2026 | [Informe PDF](entregas/E2/informe2.pdf) · [Notebook](entregas/E2/src/pipeline_E2_Jose_Jimenez.ipynb) |
 | **E3 · Datos para ML y arquitectura final** | 14-12-2026 | Pendiente |
 
 - **Registro de decisiones:** [decisiones.md](decisiones.md) (6 decisiones de la E1 y 9 de la E2).
