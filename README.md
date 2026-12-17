@@ -23,14 +23,14 @@ La plataforma integra el catálogo de recetas de *Food.com* con registros de act
 
 ## Evolución por entrega
 
-### E1 — Diseño de datos
+### E1: Diseño de datos
 
 * Definición del objetivo, usuarios y decisiones que soporta el producto de datos.
 * Caracterización inicial de las fuentes de *Food.com* y del wearable.
 * Diseño del modelo operacional (PostgreSQL para usuarios, recetas, dispositivos y comidas) y analítico (Lakehouse con capas bronze, silver y gold en Parquet particionado por fecha, y tablas de hechos separadas por granularidad).
 * Consultas OLTP, OLAP (4, 5 y 6) y consulta de frontera (Consulta 7, barra de progreso calórico diario con caché en memoria).
 
-### E2 — Ingesta, transformación y procesamiento
+### E2: Ingesta, transformación y procesamiento
 
 El pipeline sigue un enfoque **ELT** con **Python y DuckDB 2.0.1** en una sola máquina, procesando todos los datos entregados: el catálogo completo de *Food.com* (522.517 recetas y 1,4 M de reseñas) y los 61 días del wearable (300 usuarios y 15,5 M de mediciones).
 
@@ -39,7 +39,7 @@ El pipeline sigue un enfoque **ELT** con **Python y DuckDB 2.0.1** en una sola m
 * **Calidad, idempotencia y atrasos:** cada regla registra las filas afectadas y conserva los `NULL` en métricas faltantes para no sesgar promedios. Las particiones diarias se borran y reescriben completas con una ventana de 6 días (retraso máximo observado: 108 h), validado con una simulación de falla, reintento con duplicados y dato atrasado.
 * **Medición y escala:** Parquet particionado lee 0,80 MB frente a 1.777,32 MB en CSV (~606× más rápido). El análisis de escala concluye que no se justifica Spark todavía: en el escenario realista (15 %, 40.786 usuarios), la carga diaria usa ~3,9 GB de RAM y tarda ~10 min; el primer límite es el disco local de 1 TB a 3 años (~127 mil usuarios, resoluble con S3/GCS) y Spark recién se justifica sobre ~330 mil usuarios diarios.
 
-### E3 — Datos para ML, modelo base y arquitectura final
+### E3: Datos para ML, modelo base y arquitectura final
 
 * **Correcciones a E2 en Silver:** se añadió la regla `duplicados_contenido` (≤ 30 min) para enviar las 110 comidas repetidas y las 48 de `RecipeId` inexistente a `silver/cuarentena_comidas.parquet` (158 filas; `hechos_consumo` queda en 21.948 filas limpias); se amplió `CON_GLUTEN` para excluir *Easy Beef Stroganoff* (`12468`, quedando 261.218 recetas `sin_gluten_probable` y 1 verificada); y se cambió la deduplicación de mediciones a primera recepción (`ts_recepcion ASC`).
 * **Dataset *point-in-time* y modelo base:** `gold/dataset_ml_v1.parquet` (16.330 filas, corte a las 17:00 hora local, incluyendo historial de 7 días filtrado estrictamente por `ts_recepcion`) se evaluó en tres tramos temporales (39/10/11 días). `HistGradientBoostingRegressor` obtuvo en prueba un MAE de **89,4 kcal** (RMSE 138,4; R² = 0,866) frente a **132,7 kcal** del baseline por usuario (-32,6 %) y **112,7 kcal** de `Ridge`. Segmentado por reloj: **77,5 kcal** en *Pulso S* (-42,4 %) y **109,5 kcal** en *FitBand 2* (-15,4 %, donde el 26,3 % de los días no tiene datos sincronizados a las 17:00).
